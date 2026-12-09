@@ -3,26 +3,73 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>ROSHCAM has shut down</title>
-<meta name="description" content="ROSHCAM, live webcam rock paper scissors against strangers, has shut down. Thanks for playing." />
+<title>ROSHCAM has shut down | Webcam rock paper scissors</title>
+<meta name="description" content="ROSHCAM, the live webcam rock paper scissors game with ranked ELO, friends and leaderboards, has shut down for good. Thanks to everyone who played." />
+<link rel="canonical" href="https://roshcam.com/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="application-name" content="ROSHCAM" />
 <meta name="theme-color" content="#08070d" />
+<meta name="color-scheme" content="dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="ROSHCAM" />
-<link rel="manifest" href="manifest.json" />
+<meta name="format-detection" content="telephone=no" />
+
+<!-- Icons -->
+<link rel="icon" href="favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="appletouchicon180.png" />
-<meta property="og:title" content="ROSHCAM has shut down" />
-<meta property="og:description" content="Live webcam rock · paper · scissors is offline for good. GG, everyone." />
+<link rel="manifest" href="manifest.json" />
+
+<!-- Link previews (Discord, iMessage, X, WhatsApp, Facebook, LinkedIn…) -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://roshcam.com" />
-<meta property="og:image" content="https://roshcam.com/logo.png" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:site_name" content="ROSHCAM" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://roshcam.com/" />
+<meta property="og:title" content="ROSHCAM has shut down" />
+<meta property="og:description" content="Live webcam rock paper scissors is offline for good. GG, everyone, and thanks for playing." />
+<meta property="og:image" content="https://roshcam.com/shutdown/og.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ROSHCAM: servers offline. GG, everyone." />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ROSHCAM has shut down" />
-<meta name="twitter:description" content="Live webcam rock · paper · scissors is offline for good. GG, everyone." />
-<meta name="twitter:image" content="https://roshcam.com/logo.png" />
+<meta name="twitter:description" content="Live webcam rock paper scissors is offline for good. GG, everyone, and thanks for playing." />
+<meta name="twitter:image" content="https://roshcam.com/shutdown/og.jpg" />
+<meta name="twitter:image:alt" content="ROSHCAM: servers offline. GG, everyone." />
+
+<!-- Structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://roshcam.com/#website",
+      "name": "ROSHCAM",
+      "alternateName": "ROSHCAM rock paper scissors",
+      "url": "https://roshcam.com/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://roshcam.com/#webpage",
+      "url": "https://roshcam.com/",
+      "name": "ROSHCAM has shut down",
+      "description": "ROSHCAM, the live webcam rock paper scissors game with ranked ELO, friends and leaderboards, has shut down for good.",
+      "isPartOf": { "@id": "https://roshcam.com/#website" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://roshcam.com/shutdown/og.jpg", "width": 1200, "height": 630 },
+      "dateModified": "2026-12-09",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<link rel="preload" as="image" href="shutdown/logo.webp" type="image/webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -150,37 +197,6 @@ h1{
 .ready .bars .fill{ width:var(--w); }
 .bars .pct{ font-family:var(--mono); font-size:13px; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
 
-/* ---------- last throw ---------- */
-.arena{ margin:20px 0 4px; display:grid; grid-template-columns:1fr 56px 1fr; align-items:center; gap:8px; }
-.side{ display:flex; flex-direction:column; align-items:center; gap:8px; }
-.side-label{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
-.hand{
-  width:100%; max-width:150px; aspect-ratio:1; border-radius:18px; display:grid; place-items:center;
-  background:var(--surface-2); border:1px solid var(--line-soft);
-}
-.hand img{ width:62%; height:62%; object-fit:contain; opacity:.22; filter:grayscale(1) drop-shadow(0 8px 14px rgba(0,0,0,.45)); transition:opacity .2s, filter .2s; }
-.hand.cpu img{ transform:scaleX(-1); }
-.arena.revealed .hand img{ opacity:1; filter:drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
-.arena.shaking .hand img{ opacity:1; filter:drop-shadow(0 8px 14px rgba(0,0,0,.45)); animation:shake .38s ease-in-out 3; }
-.arena.shaking .hand.cpu img{ animation-name:shakeCpu; }
-@keyframes shake{ 0%,100%{ transform:translateY(0); } 45%{ transform:translateY(-16px) rotate(-8deg); } }
-@keyframes shakeCpu{ 0%,100%{ transform:scaleX(-1) translateY(0); } 45%{ transform:scaleX(-1) translateY(-16px) rotate(-8deg); } }
-.vs{ font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.14em; color:var(--faint); text-align:center; }
-.arena.revealed .vs{ color:var(--violet); }
-.result{ margin:14px 0 18px; min-height:1.3em; text-align:center; font-family:var(--display); font-weight:700; font-size:21px; letter-spacing:-.015em; }
-.picks{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
-.pick{
-  display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 8px 12px;
-  border-radius:14px; border:1px solid var(--line); background:var(--surface-2); cursor:pointer;
-  font-weight:600; font-size:14px;
-  transition:transform .15s cubic-bezier(.34,1.56,.64,1), border-color .2s, background .2s;
-}
-.pick img{ width:44px; height:44px; object-fit:contain; }
-.pick:hover{ border-color:#403d52; background:#21202d; transform:translateY(-2px); }
-.pick:active{ transform:translateY(0) scale(.98); }
-.pick:disabled{ opacity:.45; cursor:default; transform:none; }
-.pick[aria-pressed="true"]{ border-color:rgba(164,139,255,.6); background:rgba(164,139,255,.1); }
-
 footer{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
 
 /* ---------- entrance ---------- */
@@ -188,38 +204,6 @@ footer{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:1
 .js.ready .reveal{ animation:up .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i, 0) * 90ms); }
 .js.ready .account.reveal{ animation-delay:0ms; }
 @keyframes up{ to{ opacity:1; transform:none; } }
-
-/* ---------- intro: matchmaking that never finds anyone ---------- */
-.intro{
-  position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:24px; text-align:center;
-  background:radial-gradient(circle at 50% 40%, #15131e, var(--bg) 72%);
-  transition:opacity .45s ease, visibility .45s;
-}
-.intro.out{ opacity:0; visibility:hidden; }
-.radar{ position:relative; width:180px; height:180px; display:grid; place-items:center; margin-bottom:26px; }
-.radar .ring{ position:absolute; inset:0; border-radius:50%; border:1.5px solid rgba(255,51,88,.55); opacity:0; animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
-.radar .ring:nth-child(2){ animation-delay:.8s; }
-.radar .ring:nth-child(3){ animation-delay:1.6s; }
-@keyframes ping{ 0%{ transform:scale(.35); opacity:.9; } 100%{ transform:scale(1.15); opacity:0; } }
-.radar img{ position:relative; width:72px; height:72px; filter:drop-shadow(0 8px 24px rgba(164,139,255,.45)); transition:filter .5s; }
-.intro-title{ margin:0; font-family:var(--display); font-weight:700; font-size:28px; letter-spacing:-.02em; }
-/* invisible twin of the animated dots keeps the title optically centred */
-.intro-title::before, .intro-title::after{ content:""; display:inline-block; width:1.2em; text-align:left; }
-.intro-title::after{ animation:dots 1.2s steps(4) infinite; }
-@keyframes dots{ 0%{ content:""; } 25%{ content:"."; } 50%{ content:".."; } 75%{ content:"..."; } }
-.intro-timer{ margin:8px 0 0; font-family:var(--mono); font-size:15px; font-weight:500; color:var(--dim); font-variant-numeric:tabular-nums; }
-.intro-meta{ margin:14px 0 0; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
-.intro.failed .ring{ animation:none; opacity:0; }
-.intro.failed .radar img{ filter:grayscale(1) brightness(.6); }
-.intro.failed .intro-title::before, .intro.failed .intro-title::after{ content:""; animation:none; width:0; }
-.intro.failed .intro-timer{ color:var(--coral); }
-.intro-skip{
-  position:absolute; bottom:calc(28px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
-  padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); cursor:pointer;
-  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
-}
-.intro-skip:hover{ color:var(--text); border-color:#403d52; }
 
 @media (max-width:420px){
   .wrap{ padding-top:calc(36px + env(safe-area-inset-top)); }
@@ -234,17 +218,6 @@ footer{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:1
 </style>
 </head>
 <body>
-
-<div class="intro" id="intro" hidden>
-  <div class="radar" aria-hidden="true">
-    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
-    <img src="shutdown/logo.webp" alt="" width="72" height="72" />
-  </div>
-  <p class="intro-title" id="introTitle" aria-live="polite">Finding opponent</p>
-  <p class="intro-timer" id="introTimer">0:00</p>
-  <p class="intro-meta" id="introMeta">Ranked · 0 players online</p>
-  <button class="intro-skip" id="introSkip" type="button">Skip</button>
-</div>
 
 <main class="wrap" id="main">
   <header class="hero">
@@ -299,38 +272,14 @@ footer{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:1
     <p class="note" id="throwsTotal"></p>
   </section>
 
-  <section class="card last reveal" style="--i:5" aria-labelledby="lastTitle">
-    <p class="label">One last throw</p>
-    <h2 id="lastTitle">Best of one, for old times' sake.</h2>
-    <div class="arena" id="arena">
-      <div class="side">
-        <div class="hand you"><img id="youImg" src="shutdown/rock.webp" alt="" width="93" height="93" /></div>
-        <span class="side-label">You</span>
-      </div>
-      <span class="vs" id="vs">VS</span>
-      <div class="side">
-        <div class="hand cpu"><img id="cpuImg" src="shutdown/rock.webp" alt="" width="93" height="93" /></div>
-        <span class="side-label">ROSHCAM</span>
-      </div>
-    </div>
-    <p class="result" id="result" aria-live="polite">Pick your throw.</p>
-    <div class="picks" role="group" aria-label="Pick your throw">
-      <button class="pick" type="button" data-throw="rock" aria-pressed="false"><img src="shutdown/rock.webp" alt="" width="44" height="44" />Rock</button>
-      <button class="pick" type="button" data-throw="paper" aria-pressed="false"><img src="shutdown/paper.webp" alt="" width="44" height="44" />Paper</button>
-      <button class="pick" type="button" data-throw="scissors" aria-pressed="false"><img src="shutdown/scissors.webp" alt="" width="44" height="44" />Scissors</button>
-    </div>
-  </section>
-
-  <footer class="reveal" style="--i:6">ROSHCAM · Thanks for playing</footer>
+  <footer class="reveal" style="--i:5">ROSHCAM · Thanks for playing</footer>
 </main>
 
 <script>
 (function(){
   var root = document.documentElement;
-  var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var $ = function(id){ return document.getElementById(id); };
   function getItem(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function setItem(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
   var NAMES = { rock:'Rock', paper:'Paper', scissors:'Scissors' };
 
   // Old links such as ?go=play all land here now; show a clean address.
@@ -396,87 +345,7 @@ footer{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:1
     $('throws').hidden = false;
   })();
 
-  // ---------- One last throw: it always ends in a draw ----------
-  (function(){
-    var arena = $('arena'), result = $('result'), youImg = $('youImg'), cpuImg = $('cpuImg'), vs = $('vs');
-    var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
-    var LINES = [
-      "Draw. We'll call it even.",
-      'Draw again. Funny how that works.',
-      'Still a draw. Nobody loses on the last day.',
-      "It's always going to be a draw. GG."
-    ];
-    var round = 0, busy = false;
-    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-    function setHands(t){
-      youImg.src = cpuImg.src = 'shutdown/' + t + '.webp';
-    }
-    function play(t){
-      if (busy) return;
-      busy = true;
-      picks.forEach(function(b){ b.disabled = true; b.setAttribute('aria-pressed', b.getAttribute('data-throw') === t ? 'true' : 'false'); });
-      arena.classList.remove('revealed');
-      vs.textContent = 'VS';
-      youImg.alt = cpuImg.alt = '';
-      setHands('rock');
-      var steps = reduced ? Promise.resolve() : (function(){
-        arena.classList.add('shaking');
-        var words = ['Rock…', 'Paper…', 'Scissors…'];
-        return words.reduce(function(p, w){
-          return p.then(function(){ result.textContent = w; return wait(380); });
-        }, Promise.resolve()).then(function(){ arena.classList.remove('shaking'); });
-      })();
-      steps.then(function(){
-        setHands(t);
-        youImg.alt = 'You threw ' + NAMES[t];
-        cpuImg.alt = 'ROSHCAM threw ' + NAMES[t];
-        arena.classList.add('revealed');
-        vs.textContent = 'DRAW';
-        result.textContent = LINES[Math.min(round, LINES.length - 1)];
-        round++;
-        busy = false;
-        picks.forEach(function(b){ b.disabled = false; });
-      });
-    }
-    picks.forEach(function(b){ b.addEventListener('click', function(){ play(b.getAttribute('data-throw')); }); });
-  })();
-
-  // ---------- Intro: matchmaking that never finds anyone ----------
-  function reveal(){ root.classList.add('ready'); }
-  var INTRO_KEY = 'rosham_shutdown_intro_seen';
-  if (reduced || getItem(INTRO_KEY) === '1') { reveal(); return; }
-  setItem(INTRO_KEY, '1');
-
-  var intro = $('intro'), main = $('main'), timer = $('introTimer');
-  intro.hidden = false;
-  main.inert = true;
-  main.setAttribute('aria-hidden', 'true');
-  var t0 = performance.now(), raf = 0, finished = false;
-  function fmt(s){ var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
-  // The search clock runs fast: a few real seconds read as minutes of waiting.
-  function tick(now){ timer.textContent = fmt(Math.floor((now - t0) / 1000 * 45)); raf = requestAnimationFrame(tick); }
-  raf = requestAnimationFrame(tick);
-  var failT = setTimeout(function(){
-    cancelAnimationFrame(raf);
-    intro.classList.add('failed');
-    $('introTitle').textContent = 'No opponents found';
-    $('introMeta').textContent = 'Servers offline';
-  }, 3200);
-  var endT = setTimeout(finish, 4900);
-  function finish(){
-    if (finished) return;
-    finished = true;
-    clearTimeout(failT); clearTimeout(endT); cancelAnimationFrame(raf);
-    document.removeEventListener('keydown', onKey);
-    intro.classList.add('out');
-    main.inert = false;
-    main.removeAttribute('aria-hidden');
-    reveal();
-    setTimeout(function(){ intro.hidden = true; }, 480);
-  }
-  function onKey(e){ if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } }
-  $('introSkip').addEventListener('click', finish);
-  document.addEventListener('keydown', onKey);
+  root.classList.add('ready');
 })();
 </script>
 
